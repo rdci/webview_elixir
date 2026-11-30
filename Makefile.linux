@@ -1,0 +1,17 @@
+
+
+ROOT_DIR ?= $(shell elixir -e 'IO.puts(Path.join([:code.root_dir(), "usr", "include"]))')
+PRIV_DIR ?= '$$ORIGIN'
+
+all:
+	g++ -O3 -fpic -shared c_src/include/webview.cc -I./include -DWEBVIEW_BUILD_SHARED \
+		$(shell pkg-config --cflags --libs gtk4) \
+		$(shell pkg-config --cflags --libs webkitgtk-6.0) \
+		-fvisibility=hidden -fvisibility-inlines-hidden -o priv/libwebview.so -ldl
+	
+	gcc -O3 -fpic -shared -o priv/webview_nif.so c_src/webview_nif.c \
+		-I $(ROOT_DIR) -I c_src/include \
+		-Wl,-rpath,$(PRIV_DIR) -L./priv -lwebview
+
+clean:
+	rm -rf priv/*
