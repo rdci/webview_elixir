@@ -20,7 +20,8 @@ defmodule WebView.MixProject do
   defp package() do
     [
       licenses: ["Apache-2.0", "MIT"],
-      links: %{"GitHub" => "https://github.com/rdci/webview_elixir"}
+      links: %{"GitHub" => "https://github.com/rdci/webview_elixir"},
+      files: ~w(c_src lib priv LICENSE.txt Makefile Makefile.linux compile.bat mix.exs README.md test)
     ]
   end
 end
