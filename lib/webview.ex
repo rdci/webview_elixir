@@ -16,7 +16,9 @@
 
 defmodule WebView do
   @moduledoc """
-  Module for interacting with a WebView instance. To create a minimal webview:
+  WebView is the main module for interacting with a single WebView instance.
+
+  To create a minimal webview:
 
       WebView.create()
       WebView.set_title(~c"App Window")
@@ -39,8 +41,8 @@ defmodule WebView do
 
   ## Returns
     - Reference to the webview instance or nil
-    
-  Calling this function more than once without calling WebView.destroy/1 first raises an error. 
+
+  Calling this function more than once without calling `WebView.destroy/0` first raises an error.
   The webview backend must support debugging tools for the enable_debugging option to have any effect.
   """
   def create(enable_debugging \\ 0, handle \\ nil) do
@@ -51,7 +53,7 @@ defmodule WebView do
 
   @doc """
   Runs the webview instance. A webview instance must be created first with
-  WebView.create/0. To destroy the webview instance use WebView.destroy/0.
+  `WebView.create/0`. To destroy the webview instance use `WebView.destroy/0`.
   """
   def run(), do: nif_exception()
 
@@ -59,7 +61,7 @@ defmodule WebView do
   Destroys the webview instance. A webview instance must be created and run before
   it can be destroyed.
 
-  Before calling this function call WebView.create/0 and WebView.run/0 first.
+  Before calling this function call `WebView.create/0` and `WebView.run/0` first.
   """
   def destroy(), do: nif_exception()
 
@@ -82,12 +84,13 @@ defmodule WebView do
     - hint: Enumerated type that configures additional window options.
 
   Can use the WebView.Hint module for possible values or pass the number directly:
-    
-      WebView.Hint.none  (0) -> Don't set any options for the window
-      WebView.Hint.min   (1) -> Set the minimum window size to width x height
-      WebView.Hint.max   (2) -> Set the max window size to width x height
-      WebView.Hint.fixed (3) -> Set the window to be non-resizable
-    
+  ```text
+  WebView.Hint.none  (0) -> Don't set any options for the window
+  WebView.Hint.min   (1) -> Set the minimum window size to width x height
+  WebView.Hint.max   (2) -> Set the max window size to width x height
+  WebView.Hint.fixed (3) -> Set the window to be non-resizable
+  ```
+
   Note that not all of these parameters will have an effect on every platform.
   """
 
@@ -166,7 +169,7 @@ defmodule WebView do
   handle as a parameter. Currently, this function is not used.
 
   ## Parameters
-    - type: WebView.NativeHandle.window_ui, WebView.NativeHandle.browser_ui, WebView.NativeHandle.browser_controller
+    - type: `WebView.NativeHandle.window_ui`, `WebView.NativeHandle.browser_ui`, `WebView.NativeHandle.browser_controller`
   """
   def get_native_handle(_type), do: nif_exception()
 
@@ -216,7 +219,7 @@ defmodule WebView do
   ## Parameters
     - name: Charlist containing the javascript function name
   """
-  def unbind(_), do: nif_exception()
+  def unbind(_name), do: nif_exception()
 
   @doc """
   Returns function call result to Javascript caller.
@@ -385,7 +388,7 @@ defmodule WebView.Hint do
   @moduledoc """
   WebView.Hint is a module that represents window size hints. These can be used when
   setting the size of the window to indicate additional options to pass to the window
-  manager. See WebView.set_size/4 for more information.
+  manager. See `WebView.set_size/3` for more information.
   """
   @types [
     none: 0,
